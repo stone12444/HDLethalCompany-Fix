@@ -1,7 +1,15 @@
-# HDLethalCompany V1.5.6 - Sligili | CLIENT SIDE 🎈
+# HDLethalCompany-Fix V1.5.7 - Sligili | CLIENT SIDE 🎈
+
+## COMPATIBILITY ✅
+HDLethalCompany-Fix updated for the current Lethal Company Steam installation:
+- Steam buildid `22825947`, Unity `2022.3.62f2`, HDRP `14.0.12`, Mono
+- BepInEx `5.4.23.x` (Harmony `2.9.0`)
+- Fork repository: [HDLethalCompany-Fix](https://github.com/stone12444/HDLethalCompany-Fix)
+
+> **Deployment note:** Only `HDLethalCompanyRemake.dll` is required in `BepInEx\plugins` (a prebuilt Release DLL is also available in this repository at `release/HDLethalCompanyRemake.dll`). The old external `HDLethalCompany/hdlethalcompany` AssetBundle is no longer needed; shadow quality is applied at runtime from the current game HDRP pipeline asset.
 
 ## INSTALLATION 🛠
-### Extract on the main game folder (where ```Lethal Company.exe``` is located). Make sure you have [BepInEx](https://github.com/BepInEx/BepInEx) installed
+### Copy `HDLethalCompanyRemake.dll` into `BepInEx\plugins` (where `BepInEx` is installed for `Lethal Company.exe`). No additional AssetBundle folder is required.
 
 ## CONFIGURATION ⚙
 ### Open ```BepInEx/config/HDLethalCompany.cfg``` with a text editor.
@@ -11,7 +19,7 @@ Calculate the value equivalent to your desired resolution -> ```DesiredResolutio
 
 - **RESOLUTION FIX:** Set ```EnableRes``` to ```true``` or ```false``` - if false, disables my custom resolution method so you can use another resolution mod with a different solution like [this one](https://www.nexusmods.com/lethalcompany/mods/8) or use any WideScreen fix
 
-- **RESOLUTION SCALE:** Set ```value``` to any number between ```1.000``` (*or lower*) - ```4.500``` (The UI scanned elements have slightly incorrect offsets after 3.000)
+- **RESOLUTION SCALE:** Set ```value``` to any number between ```1.000``` (*or lower*) - ```4.500``` (Current vanilla viewport/corner scan-node positioning handles arbitrary resolution multipliers; this mod no longer overrides `UpdateScanNodes`)
   - ***0.923*** -> ***800x480*** (*Increases performance*)
   - ***1.000*** -> ***860x520*** (*Vanilla resolution*)
   - ***1.488*** -> ***1280x720*** 
@@ -42,7 +50,7 @@ Calculate the value equivalent to your desired resolution -> ```DesiredResolutio
   - ***2*** -> ***MEDIUM*** (*1024 max resolution*)
   - ***3*** -> ***HIGH*** (*2048 max resolution - Vanilla and default mod value*)
 
-- **POST-PROCESSING:** Set ```EnablePP``` to ```true``` or ```false``` - if false, disables the HDRP Custom Pass, therefore disabling color grading 
+- **POST-PROCESSING:** Set ```EnablePP``` to ```true``` or ```false``` - if false, disables the HDRP CustomPass camera frame setting. Note: the game's Volume-based post-processing (gamma, motion blur, depth of field, screen filters, etc.) is independent and remains controlled by the game's own settings
 
 - **VOLUMETRIC FOG:** Set ```EnableFOG``` to ```true``` or ```false``` - if false, disables the HDRP Volumetric Fog. **Use this as a last resource in case lowering the fog quality is not enough to get decent performance**
 
@@ -52,6 +60,13 @@ Calculate the value equivalent to your desired resolution -> ```DesiredResolutio
 
 ## CHANGELOG 🕗
 
+- ***v1.5.7 (Fix):***
+     - Updated compatibility for Lethal Company buildid 22825947 (Unity 2022.3.62f2 / HDRP 14.0.12 / BepInEx 5.4.23.x)
+     - Scanner HUD now uses current vanilla viewport/corner positioning (`UpdateScanNodes` postfix removed)
+     - Shadow quality uses a runtime clone of the current HDRP pipeline asset (VeryLow/Medium presets, no external AssetBundle required)
+     - Fixed fog overrides, resolution hooks and LOD handling for the current game version
+     - Added Chinese text to configuration option descriptions
+     - Rebranded as HDLethalCompany-Fix
 - ***v1.5.6:***
      - Medium and high fog quality settings now work again
 - ***v1.5.5:***
