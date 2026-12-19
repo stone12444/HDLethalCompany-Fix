@@ -32,34 +32,16 @@ namespace HDLethalCompany
             config_LOD,
             config_ShadowmapQuality;
 
-        private Harmony _harmony;
-
         private void Awake()
         {
             Logger.LogInfo(PluginInfo.Guid + " loaded");
 
             ConfigFile();
 
-            _harmony = new Harmony(PluginInfo.Guid);
-            _harmony.PatchAll(typeof(GraphicsPatch));
+            Harmony harmony = new Harmony(PluginInfo.Guid);
+            harmony.PatchAll(typeof(GraphicsPatch));
 
             GraphicsPatch.Initialize();
-        }
-
-        private void OnDestroy()
-        {
-            try
-            {
-                GraphicsPatch.Cleanup();
-                if (_harmony != null)
-                {
-                    _harmony.UnpatchSelf();
-                }
-            }
-            catch (Exception e)
-            {
-                Debug.LogError("HDLethalCompany: OnDestroy error: " + e);
-            }
         }
 
         private void ConfigFile()
@@ -101,7 +83,7 @@ namespace HDLethalCompany
         public const string
             Guid = "HDLethalCompany",
             Name = "HDLethalCompany-Fix",
-            Ver = "1.5.7";
+            Ver = "1.5.8";
     }
 }
 
@@ -168,20 +150,6 @@ namespace HDLethalCompany.Patch
             catch (Exception e)
             {
                 Debug.LogError("HDLethalCompany: Initialize error: " + e);
-            }
-        }
-
-        public static void Cleanup()
-        {
-            try
-            {
-                RestoreVanillaPipeline();
-                cameraSnapshots.Clear();
-                fogSnapshots.Clear();
-            }
-            catch (Exception e)
-            {
-                Debug.LogError("HDLethalCompany: Cleanup error: " + e);
             }
         }
 

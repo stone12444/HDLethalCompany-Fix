@@ -1,4 +1,4 @@
-# HDLethalCompany-Fix V1.5.7 - Sligili | CLIENT SIDE 🎈
+# HDLethalCompany-Fix V1.5.8 - Sligili | CLIENT SIDE 🎈
 
 ## COMPATIBILITY ✅
 HDLethalCompany-Fix updated for the current Lethal Company Steam installation:
@@ -7,6 +7,14 @@ HDLethalCompany-Fix updated for the current Lethal Company Steam installation:
 - Fork repository: [HDLethalCompany-Fix](https://github.com/stone12444/HDLethalCompany-Fix)
 
 > **Deployment note:** Only `HDLethalCompanyRemake.dll` is required in `BepInEx\plugins` (a prebuilt Release DLL is also available in this repository at `release/HDLethalCompanyRemake.dll`). The old external `HDLethalCompany/hdlethalcompany` AssetBundle is no longer needed; shadow quality is applied at runtime from the current game HDRP pipeline asset.
+
+## AI DISCLOSURE 🤖
+Parts of this repair package were created with the assistance of an **AI coding assistant (Generative AI)**, including:
+- Compatibility repair code and refactoring for the current Lethal Company version
+- Chinese translations and descriptions for configuration options
+- Documentation updates (README / CHANGELOG)
+
+The original HDLethalCompany mod and its design are by Sligili. The mod icon was provided by the package uploader.
 
 ## INSTALLATION 🛠
 ### Copy `HDLethalCompanyRemake.dll` into `BepInEx\plugins` (where `BepInEx` is installed for `Lethal Company.exe`). No additional AssetBundle folder is required.
@@ -60,6 +68,10 @@ Calculate the value equivalent to your desired resolution -> ```DesiredResolutio
 
 ## CHANGELOG 🕗
 
+- ***v1.5.8 (Fix):***
+     - Removed plugin `OnDestroy` self-unpatch and cleanup (`UnpatchSelf` / `Cleanup`) to use the standard BepInEx 5 `Awake` plugin lifecycle
+     - Added AI disclosure documentation and assembly metadata (`AI_Assisted_Creation`, `AI_Model_Vendor`)
+     - Version bump to 1.5.8
 - ***v1.5.7 (Fix):***
      - Updated compatibility for Lethal Company buildid 22825947 (Unity 2022.3.62f2 / HDRP 14.0.12 / BepInEx 5.4.23.x)
      - Scanner HUD now uses current vanilla viewport/corner positioning (`UpdateScanNodes` postfix removed)
